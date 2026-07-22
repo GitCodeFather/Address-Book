@@ -40,14 +40,29 @@ with open("phonebook_raw.csv", encoding="utf-8") as f:
     contacts_list = list(rows)
 pprint(contacts_list)
 
+
+def normalize_fio(row):
+
+    if len(row[0].split()) == 3:
+        parts = row[0].split()
+        row[0] = parts[0]
+        row[1] = parts[1]
+        row[2] = parts[2]
+    elif len(row[0].split()) == 2:
+        parts = row[0].split()
+        surname = row[1]
+        row[0] = parts[0]
+        row[1] = parts[1]
+        row[2] = surname
+    elif len(row[1].split()) == 2:
+        parts = row[1].split()
+        row[1] = parts[0]
+        row[2] = parts[1]
+    return row
+
+
 for row in contacts_list[1:]:
-    parts = " ".join(row[:3]).split()
-
-    if len(parts) < 3:
-        for _ in range(3 - len(parts)):
-            parts.append("")
-
-    row[:3] = parts
+    normalize_fio(row)
 
 
 for row in contacts_list[1:]:
