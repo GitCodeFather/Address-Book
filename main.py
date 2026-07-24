@@ -50,10 +50,8 @@ def normalize_fio(row):
         row[2] = parts[2]
     elif len(row[0].split()) == 2:
         parts = row[0].split()
-        surname = row[1]
         row[0] = parts[0]
         row[1] = parts[1]
-        row[2] = surname
     elif len(row[1].split()) == 2:
         parts = row[1].split()
         row[1] = parts[0]
